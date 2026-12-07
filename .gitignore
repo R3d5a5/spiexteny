@@ -1,0 +1,14 @@
+# зависимости и сборка
+node_modules/
+dist/
+
+# системные и редакторы
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# локальные заметки
+Odno.txt

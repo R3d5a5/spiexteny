@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120d12">
+<title>Одно безумное преступление — прототип</title>
+<style>
+  :root{
+    --bg:#120d12; --panel:#1c151c; --panel2:#251c25; --line:#3a2c38;
+    --text:#f1e9e4; --muted:#a8979f; --accent:#e0473b; --gold:#e9b949; --ok:#5fbf86;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#07050a;color:var(--text);
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  body{display:flex;justify-content:center;align-items:center}
+  #phone{position:relative;width:100%;height:100%;max-width:430px;background:var(--bg);
+    overflow:hidden;display:flex;flex-direction:column}
+  @media (min-width:600px){
+    #phone{height:860px;max-height:96vh;border-radius:36px;border:10px solid #000;
+      box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  }
+  header{padding:14px 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);
+    background:linear-gradient(#1d121b,#140e14)}
+  header .title{flex:1;font-weight:700;font-size:17px;letter-spacing:.2px}
+  header .clock{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700;font-size:15px}
+  .back{background:none;border:0;color:var(--text);font-size:22px;padding:0 6px 0 0;cursor:pointer}
+  main{flex:1;overflow-y:auto;padding:16px;scroll-behavior:smooth}
+  nav{display:flex;border-top:1px solid var(--line);background:#160f16;padding-bottom:env(safe-area-inset-bottom)}
+  nav button{flex:1;background:none;border:0;color:var(--muted);padding:9px 0 11px;font-size:11px;cursor:pointer;position:relative}
+  nav button .i{display:block;font-size:21px;margin-bottom:2px}
+  nav button.on{color:var(--text)}
+  nav button.on::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:var(--accent)}
+  .badge{position:absolute;top:5px;left:56%;background:var(--accent);color:#fff;border-radius:9px;
+    font-size:10px;padding:1px 5px;font-weight:700}
+
+  h2{font-size:20px;margin:4px 0 10px} h3{font-size:15px;margin:18px 0 8px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  p{line-height:1.5;margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;
+    display:flex;gap:12px;align-items:center;cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit}
+  .card:active{transform:scale(.985)}
+  .card .em{font-size:30px;width:44px;height:44px;display:grid;place-items:center;background:var(--panel2);border-radius:12px;flex:none}
+  .card .t{font-weight:650}
+  .card .s{font-size:13px;color:var(--muted);margin-top:2px}
+  .card .grow{flex:1;min-width:0}
+  .card.done{opacity:.55}
+  .pill{font-size:11px;padding:2px 7px;border-radius:8px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+  .pill.new{background:var(--accent);color:#fff}
+  .pill.ok{background:#1f3a2a;color:var(--ok)}
+  .scene{background:radial-gradient(circle at 50% 30%,#3a1d2a,#140d14);border-radius:16px;padding:22px 16px;
+    text-align:center;font-size:56px;margin-bottom:14px;border:1px solid var(--line)}
+  .btn{display:block;width:100%;padding:15px;border-radius:14px;border:0;font-size:16px;font-weight:700;
+    background:var(--accent);color:#fff;cursor:pointer;margin-top:10px}
+  .btn.ghost{background:var(--panel2);color:var(--text)}
+  .btn:disabled{opacity:.4}
+
+  /* dialog */
+  .chat{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .b{max-width:86%;padding:10px 13px;border-radius:16px;line-height:1.45;font-size:15px}
+  .b.me{align-self:flex-end;background:#3b2131;border-bottom-right-radius:4px}
+  .b.them{align-self:flex-start;background:var(--panel2);border-bottom-left-radius:4px}
+  .b.lie{border:1px solid var(--gold)}
+  .q{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);
+    padding:12px 13px;border-radius:12px;margin-bottom:8px;font-size:14px;cursor:pointer}
+  .q.asked{color:var(--muted)}
+  .q .tag{float:right;margin-left:8px}
+
+  .sel{outline:2px solid var(--gold)}
+  #toast{position:absolute;left:16px;right:16px;bottom:84px;background:var(--gold);color:#1b1208;font-weight:700;
+    padding:12px 14px;border-radius:12px;transform:translateY(140px);transition:transform .3s;z-index:5;font-size:14px}
+  #toast.show{transform:none}
+  .title-screen{height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px;
+    background:radial-gradient(circle at 50% 25%,#4a1626 0%,#120d12 60%)}
+  .logo{font-size:84px;margin-bottom:8px}
+  .big{font-size:30px;font-weight:800;line-height:1.1;margin-bottom:10px}
+  .ending{text-align:center}
+  .ending .logo{font-size:70px}
+  .bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:6px 0 16px}
+  .bar i{display:block;height:100%;background:var(--gold)}
+</style>
+</head>
+<body>
+<div id="phone">
+  <header id="hdr"></header>
+  <main id="view"></main>
+  <nav id="nav"></nav>
+  <div id="toast"></div>
+</div>
+
+<script>
+/* =========================================================
+   ДАННЫЕ ДЕЛА  (всё содержимое игры — здесь, правьте свободно)
+   ========================================================= */
+const CASE = {
+  title: "Ящик с саблями",
+  intro: [
+    "Цирк-шапито «Луна», 20:35. Иллюзионист Феликс Марр показывает свой коронный номер — «Ящик с саблями».",
+    "Ассистентка вонзает в ящик семь бутафорских сабель. Шестая. Седьмая. Зал аплодирует… но Марр из ящика уже не выходит.",
+    "Сабля №5 оказалась настоящей и острой как бритва.",
+    "Вы — детектив. Полиция из области приедет к 06:00. До рассвета нужно понять, кто это сделал, и доказать: как, когда и зачем."
+  ],
+  startMin: 21*60, endMin: 30*60,        // 21:00 → 06:00
+  costLook: 15, costAsk: 10,
+};
+
+const CLUES = {
+  sabre:   {i:"🗡️", n:"Острая сабля №5", t:"Остальные шесть сабель — тупые, со складными клинками. Пятая заточена и не складывается. Её подменили.", cat:"method"},
+  grease:  {i:"⚪", n:"Белый грим на рукояти", t:"Жирный белый мазок на рукояти сабли №5. Театральный грим.", cat:"method"},
+  program: {i:"📋", n:"Программа вечера", t:"20:00 — стойка с саблями в кулисах. 20:00–20:20 номер Бориса. 20:00–20:30 Марр и Лина (голуби, карты). 20:10–20:25 — перерыв Тото. 20:30 — «Ящик с саблями».", cat:"opportunity"},
+  letter:  {i:"✉️", n:"Письмо из цирка «Олимп»", t:"«Ждём вас с 1 января. Номер „Ящик с саблями“ — в центре новой программы». Марр собирался уйти и забрать номер.", cat:"motive"},
+  diary:   {i:"📓", n:"Ежедневник Марра", t:"Последняя запись: «Т. опять требует признать, что ящик придумал он. Пусть докажет. Через месяц я в „Олимпе“».", cat:"motive"},
+  key:     {i:"🔑", n:"Дубликат ключа", t:"Самодельный ключ, спрятанный в банке из-под пудры на столике Тото. Свежие следы напильника.", cat:"method"},
+  poster:  {i:"🖼️", n:"Афиша 2009 года", t:"«Тото и Волшебный ящик! Впервые на арене!» На фото — молодой Тото и его ассистент… Феликс Марр.", cat:"motive"},
+  photo:   {i:"📷", n:"Фото Лины у Бориса", t:"Рамка с фотографией Лины, перевёрнутая лицом вниз. Похоже, у Бориса разбито сердце.", cat:"motive"},
+  ledger:  {i:"📒", n:"Ведомость грима", t:"«Грим белый, жирный — 3 банки. Получил: А. Тихонов (Тото)». Больше белый грим никому не выдавался.", cat:"method"},
+  lock:    {i:"🚪", n:"Целый замок", t:"Дверь реквизиторской не взломана. Её открыли ключом.", cat:"method"},
+  shavings:{i:"⚙️", n:"Свежая стружка", t:"На точильном станке — свежая металлическая стружка. Клинок точили сегодня.", cat:"method"},
+  blunt:   {i:"🎊", n:"Тупая сабля №5", t:"Настоящая бутафорская сабля №5 спрятана под конфетти в коробке «ТОТО — НЕ ТРОГАТЬ».", cat:"method"},
+  glove:   {i:"🧤", n:"Порванная перчатка", t:"Огромная кожаная перчатка с дырой. Такие носит только Борис.", cat:"method"},
+  insurance:{i:"📄", n:"Страховой полис", t:"Жизнь Феликса Марра застрахована. Выгодоприобретатель — цирк «Луна», то есть директор Штерн.", cat:"motive"},
+  calls:   {i:"☎️", n:"Распечатка звонков", t:"Телефон в вагончике директора: разговор с банком 20:05–20:37 без перерыва.", cat:"opportunity"},
+  keylist: {i:"🗝️", n:"Доска с ключами", t:"«Ключи от реквизиторской: Штерн, Воронова». Ключ Штерна весь вечер висел на месте.", cat:"opportunity"},
+  witness: {i:"👁️", n:"Показания Бориса", t:"Около 20:20 Борис видел Тото у двери реквизиторской с коробкой в руках.", cat:"opportunity"},
+};
+
+const LOCATIONS = [
+  {id:"arena", i:"🎪", n:"Манеж", d:"Опилки, погашенные софиты. Посреди манежа — чёрный ящик, пронзённый семью саблями.", spots:[
+    {id:"box", n:"Ящик фокусника", t:"Шесть сабель вошли в прорези-обманки. Седьмая, №5, прошла насквозь. Её клинок не складывается.", clue:"sabre"},
+    {id:"handle", n:"Рукоять сабли №5", req:"sabre", t:"На тёмной коже рукояти — белый жирный мазок.", clue:"grease"},
+    {id:"wings", n:"Кулисы", t:"На стене у выхода висит программа вечера с пометками помощника режиссёра.", clue:"program"},
+    {id:"rack", n:"Стойка для сабель", t:"Пустая стойка на колёсиках. Табличка: «Выставить в кулисы в 20:00. НЕ ТРОГАТЬ!». В кулисах в это время — никого."},
+  ]},
+  {id:"marr", i:"🎩", n:"Гримёрка Марра", d:"Зеркало в лампочках, запах духов и голубиного корма. В углу — клетка с притихшими голубями.", spots:[
+    {id:"desk", n:"Письменный стол", t:"Под пресс-папье — письмо на фирменном бланке другого цирка.", clue:"letter"},
+    {id:"diary", n:"Ежедневник", t:"Кожаный ежедневник. Последняя страница исписана нервным почерком.", clue:"diary"},
+    {id:"mirror", n:"Зеркало", t:"Помадой на стекле: «Удачи, Феликс! Л.» Лина так подписывает каждое выступление. Ничего зловещего."},
+    {id:"cage", n:"Клетка с голубями", t:"Голуби смотрят на вас с осуждением. Свидетели из них никакие."},
+  ]},
+  {id:"common", i:"💄", n:"Общая гримёрка", d:"Три столика под одной лампой. Здесь готовятся к выходу Лина, Борис и Тото.", spots:[
+    {id:"toto", n:"Столик Тото", t:"Банки белого грима, красный нос, рыжий парик. В банке из-под пудры что-то звякает…", clue:"key"},
+    {id:"wall", n:"Стена над столиком Тото", t:"Пожелтевшая афиша, бережно прикреплённая кнопками.", clue:"poster"},
+    {id:"boris", n:"Столик Бориса", t:"Гантели, банка мёда, рамка с фотографией лицом вниз.", clue:"photo"},
+    {id:"lina", n:"Столик Лины", t:"Румяна, блёстки, пудра телесного цвета. Белого грима нет. Под зеркалом — общая ведомость выдачи грима.", clue:"ledger"},
+  ]},
+  {id:"props", i:"📦", n:"Реквизиторская", d:"Тесная каморка, заставленная кольцами, тумбами и коробками. Пахнет машинным маслом.", spots:[
+    {id:"door", n:"Дверь", t:"Вы осматриваете замок. Царапин нет.", clue:"lock"},
+    {id:"grinder", n:"Точильный станок", t:"Станок ещё пахнет горячим металлом.", clue:"shavings"},
+    {id:"confetti", n:"Коробка с конфетти", t:"Надпись маркером: «ТОТО — НЕ ТРОГАТЬ». Вы, конечно, трогаете. Под конфетти что-то длинное…", clue:"blunt"},
+    {id:"floor", n:"Пол у верстака", t:"Между тумбами валяется перчатка размера «медведь».", clue:"glove"},
+  ]},
+  {id:"office", i:"🚃", n:"Вагончик директора", d:"Тесно, накурено. Стопки счетов и старый дисковый телефон.", spots:[
+    {id:"safe", n:"Открытый сейф", t:"Среди бумаг — свежий страховой полис.", clue:"insurance"},
+    {id:"phone", n:"Телефон", t:"Рядом с аппаратом — распечатка звонков, которую Штерн, похоже, заказал для бухгалтерии.", clue:"calls"},
+    {id:"keys", n:"Доска с ключами", t:"Крючки с подписанными ключами.", clue:"keylist"},
+  ]},
+];
+
+const SUSPECTS = [
+  {id:"lina", i:"💃", n:"Лина Воронова", r:"ассистентка, 26 лет", qs:[
+    {id:"what", q:"Что произошло во время номера?", a:"Я вставляла сабли по порядку, как всегда. Пятая вошла… слишком легко. Я подумала — показалось. А потом Феликс не ответил на условный стук."},
+    {id:"where", q:"Где вы были с 20:00 до 20:30?", a:"На манеже, рядом с Феликсом. Голуби, карты, потом ящик. Меня видел весь зал."},
+    {id:"sabre", req:"sabre", q:"Вы не заметили, что сабля острая?", a:"Я беру их со стойки не глядя, в перчатках. Феликс сам проверял все сабли в 19:30, он никому не доверял. Значит, подменили позже."},
+    {id:"key", req:"keylist", q:"У вас есть ключ от реквизиторской?", a:"Вот он, на шнурке на шее. Я его не снимала — в этом костюме даже кармана нет. В семь вечера я открыла дверь Борису, он выкатывал стойку, и сразу заперла."},
+    {id:"photo", req:"photo", q:"Борис хранит вашу фотографию.", a:"Мы встречались. Давно. Он ревновал к Феликсу — зря, между нами ничего не было. Борис ворчит, но мухи не обидит."},
+    {id:"diary", req:"diary", q:"Кто такой «Т.» в ежедневнике Марра?", a:"Тото, наверное. Он всё твердил, что ящик — его изобретение. Феликс над ним смеялся. При всех."},
+  ]},
+  {id:"boris", i:"🏋️", n:"Борис Громов", r:"силач, 41 год", qs:[
+    {id:"where", q:"Где вы были с 20:00 до 20:30?", a:"С 20:00 до 20:20 — мой номер. Гиря на шее, цепи, всё как обычно. Потом вышел покурить к служебному входу."},
+    {id:"rel", q:"Как вы относились к Марру?", a:"Не любил. Пижон. Но если бы я хотел его убить, мне не понадобилась бы сабля, понимаете?"},
+    {id:"glove", req:"glove", q:"Ваша перчатка в реквизиторской.", a:"В семь Штерн велел выкатить стойку с саблями. Лина открыла мне дверь. Я зацепился за гвоздь, порвал перчатку и бросил там. Спросите Лину."},
+    {id:"photo", req:"photo", q:"Почему фото Лины лежит лицом вниз?", a:"Это личное. …Ладно. Она смотрела на Марра так, как никогда не смотрела на меня. Но это не повод убивать."},
+    {id:"seen", req:"program", q:"Вы видели кого-нибудь в коридоре после номера?", a:"Около 20:20 шёл курить — у реквизиторской стоял Тото. В гриме, с коробкой. Дёрнулся, когда меня увидел. Я решил — к репризе готовится.", gives:"witness"},
+  ]},
+  {id:"stern", i:"🎩", n:"Аркадий Штерн", r:"директор цирка, 58 лет", qs:[
+    {id:"where", q:"Где вы были во время номера?", a:"У себя в вагончике. Говорил с банком. Цирк в долгах, если вам интересно, — в больших долгах."},
+    {id:"ins", req:"insurance", q:"Жизнь Марра была застрахована в пользу цирка.", a:"Как и жизнь Бориса, Лины и даже Тото! Стандартная практика: падают с трапеций, ломают шеи. Проверьте полисы — их там пачка."},
+    {id:"letter", req:"letter", q:"Вы знали, что Марр уходит в «Олимп»?", a:"Знал. Я сказал: ящик — собственность цирка. А он рассмеялся: «Ящик принадлежит тому, кто его придумал». Странно сказал, правда?"},
+    {id:"keys", req:"keylist", q:"У кого есть ключи от реквизиторской?", a:"У меня и у Лины. Мой весь вечер висел на доске — я с телефона не слезал."},
+    {id:"calls", req:"calls", q:"Распечатка подтверждает ваш звонок.", a:"Тридцать две минуты унижения. Банк дал нам отсрочку до весны. Если Марр уйдёт — отсрочка не поможет. Мне он был нужен живым."},
+  ]},
+  {id:"toto", i:"🤡", n:"Тото", r:"клоун Антон Тихонов, 52 года", qs:[
+    {id:"where", q:"Где вы были с 20:00 до 20:30?", a:"Весь вечер на манеже и в кулисах! Клоун никогда не уходит со сцены, ха-ха!", lie:true},
+    {id:"rel", q:"Как вы относились к Марру?", a:"Прекрасно! Великий маэстро. Я аплодировал ему каждый вечер. Громче всех."},
+    {id:"program", req:"program", q:"По программе у вас перерыв 20:10–20:25.", a:"А… ну… Я пил чай. В гримёрке. Один. Это же не запрещено?"},
+    {id:"witness", req:"witness", q:"Борис видел вас у реквизиторской в 20:20.", a:"Я… ходил за конфетти! Для репризы! Конфетти — это святое."},
+    {id:"key", req:"key", q:"Откуда у вас дубликат ключа?", a:"Это ключ от моего сундука! …Не подходит к сундуку? Значит, это чужой ключ. Мне его подбросили.", lie:true},
+    {id:"grease", req:"grease", q:"На рукояти сабли — белый грим.", a:"Белый грим? Мало ли кто красится белым… Мимы, например. У нас нет мимов? Какая жалость."},
+    {id:"blunt", req:"blunt", q:"Настоящая сабля №5 лежала в вашей коробке с конфетти.", a:"Подкинули! Это заговор! Все в этом цирке против бедного клоуна!"},
+    {id:"poster", req:"poster", q:"Расскажите про афишу 2009 года.", a:"(Тото долго молчит, грим трескается.) Я придумал этот ящик. Пять лет собирал его своими руками. Феликс был моим ассистентом. Потом ушёл и забрал номер. А теперь хотел увезти его в «Олимп»… навсегда."},
+  ]},
+];
+
+const CULPRIT = "toto";
+
+/* =========================================================
+   СОСТОЯНИЕ
+   ========================================================= */
+const KEY = "obp-proto-v1";
+const fresh = () => ({screen:"title", tab:"places", loc:null, sus:null, clue:null,
+  time:CASE.startMin, clues:[], seenClues:[], looked:{}, asked:{}, log:{}, accuse:{who:null, ev:[]}, ending:null, introStep:0});
+let S = JSON.parse(localStorage.getItem(KEY) || "null") || fresh();
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+const $ = s => document.querySelector(s);
+const fmt = m => { m = m % (24*60); return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
+const hasClue = id => S.clues.includes(id);
+const timeLeft = () => CASE.endMin - S.time;
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+function addClue(id){
+  if (!id || hasClue(id)) return;
+  S.clues.push(id); toast("Новая улика: " + CLUES[id].n);
+  if (navigator.vibrate) navigator.vibrate(40);
+}
+function spend(min){
+  S.time += min;
+  if (S.time >= CASE.endMin){ S.time = CASE.endMin; S.tab="accuse"; S.screen="main"; S.loc=S.sus=null; toast("Рассвет. Полиция здесь — пора назвать убийцу."); }
+}
+function go(patch){ Object.assign(S, patch); save(); render(); $("#view").scrollTop = 0; }
+
+/* =========================================================
+   ЭКРАНЫ
+   ========================================================= */
+function render(){
+  const hdr = $("#hdr"), view = $("#view"), nav = $("#nav");
+  hdr.style.display = nav.style.display = "";
+
+  if (S.screen === "title"){
+    hdr.style.display = nav.style.display = "none";
+    view.style.padding = 0;
+    view.innerHTML = `<div class="title-screen">
+      <div class="logo">🎪</div>
+      <div class="big">Одно безумное<br>преступление</div>
+      <p class="muted">Дело №1: «${CASE.title}»</p>
+      <button class="btn" onclick="go({screen:'intro', introStep:0})">${S.clues.length ? "Новая игра" : "Начать расследование"}</button>
+      ${S.clues.length && !S.ending ? `<button class="btn ghost" onclick="go({screen:'main'})">Продолжить</button>` : ""}
+      <p class="muted" style="margin-top:22px;font-size:12px">Прототип · v0.1</p></div>`;
+    if (S.clues.length) view.querySelector(".btn").onclick = () => { S = fresh(); go({screen:"intro"}); };
+    return;
+  }
+  view.style.padding = "";
+
+  if (S.screen === "intro"){
+    nav.style.display = "none";
+    hdr.innerHTML = `<div class="title">Пролог</div>`;
+    const lines = CASE.intro.slice(0, S.introStep+1);
+    const last = S.introStep >= CASE.intro.length-1;
+    view.innerHTML = `<div class="scene">🎪🗡️</div>` + lines.map(l=>`<p>${l}</p>`).join("") +
+      `<button class="btn" onclick="${last ? "go({screen:'main', tab:'places'})" : "go({introStep:S.introStep+1})"}">${last ? "К расследованию" : "Дальше"}</button>`;
+    return;
+  }
+
+  if (S.screen === "ending"){ renderEnding(); return; }
+
+  // main
+  const newQ = SUSPECTS.reduce((n,s)=>n+s.qs.filter(q=>(!q.req||hasClue(q.req)) && !S.asked[s.id+"."+q.id]).length,0);
+  const unseen = S.clues.filter(c=>!S.seenClues.includes(c)).length;
+  const tabs = [["places","🗺️","Места"],["people","🕵️","Допросы"],["clues","🗂️","Улики"],["accuse","⚖️","Обвинить"]];
+  nav.innerHTML = tabs.map(([id,i,n])=>{
+    const badge = id==="clues" && unseen ? `<span class="badge">${unseen}</span>` : "";
+    return `<button class="${S.tab===id?"on":""}" onclick="go({tab:'${id}', loc:null, sus:null, clue:null})"><span class="i">${i}</span>${n}${badge}</button>`;
+  }).join("");
+
+  const back = (S.loc||S.sus||S.clue) ? `<button class="back" onclick="go({loc:null,sus:null,clue:null})">‹</button>` : "";
+  const ttl = S.loc ? LOCATIONS.find(l=>l.id===S.loc).n : S.sus ? SUSPECTS.find(s=>s.id===S.sus).n :
+              S.clue ? "Улика" : {places:"Места",people:"Подозреваемые",clues:"Улики",accuse:"Обвинение"}[S.tab];
+  hdr.innerHTML = `${back}<div class="title">${ttl}</div><div class="clock" title="До приезда полиции">🕒 ${fmt(S.time)}</div>`;
+
+  if (S.loc) return renderLocation();
+  if (S.sus) return renderSuspect();
+  if (S.clue) return renderClue();
+  ({places:renderPlaces, people:renderPeople, clues:renderClues, accuse:renderAccuse})[S.tab]();
+}
+
+function renderPlaces(){
+  const pct = Math.round((S.time-CASE.startMin)/(CASE.endMin-CASE.startMin)*100);
+  $("#view").innerHTML = `
+    <p class="muted" style="margin-bottom:4px">До рассвета: ${Math.floor(timeLeft()/60)} ч ${timeLeft()%60} мин</p>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p class="muted" style="font-size:13px">Осмотр — ${CASE.costLook} мин, вопрос — ${CASE.costAsk} мин.</p>` +
+    LOCATIONS.map(l=>{
+      const total = l.spots.length, done = l.spots.filter(s=>S.looked[l.id+"."+s.id]).length;
+      return `<button class="card ${done===total?"done":""}" onclick="go({loc:'${l.id}'})">
+        <div class="em">${l.i}</div><div class="grow"><div class="t">${l.n}</div><div class="s">Осмотрено ${done} из ${total}</div></div>
+        ${done===0?'<span class="pill new">новое</span>':""}</button>`;
+    }).join("");
+}
+
+function renderLocation(){
+  const l = LOCATIONS.find(x=>x.id===S.loc);
+  const spots = l.spots.filter(s=>!s.req || hasClue(s.req));
+  $("#view").innerHTML = `<div class="scene">${l.i}</div><p>${l.d}</p><h3>Осмотреть</h3>` +
+    spots.map(s=>{
+      const k = l.id+"."+s.id, seen = S.looked[k];
+      return `<button class="card ${seen?"done":""}" onclick="look('${l.id}','${s.id}')">
+        <div class="grow"><div class="t">${s.n}</div>${seen?`<div class="s">${s.t}</div>`:""}</div>
+        ${seen ? (s.clue?`<span class="pill ok">${CLUES[s.clue].i} улика</span>`:'<span class="pill">пусто</span>') : `<span class="pill">${CASE.costLook} мин</span>`}</button>`;
+    }).join("");
+}
+function look(lid, sid){
+  const k = lid+"."+sid;
+  if (!S.looked[k]){
+    const s = LOCATIONS.find(l=>l.id===lid).spots.find(x=>x.id===sid);
+    S.looked[k] = true; addClue(s.clue); spend(CASE.costLook);
+  }
+  save(); render();
+}
+
+function renderPeople(){
+  $("#view").innerHTML = `<p class="muted">Каждый что-то скрывает. Новые вопросы появляются, когда вы находите улики.</p>` +
+    SUSPECTS.map(s=>{
+      const avail = s.qs.filter(q=>!q.req||hasClue(q.req));
+      const fresh = avail.filter(q=>!S.asked[s.id+"."+q.id]).length;
+      return `<button class="card" onclick="go({sus:'${s.id}'})"><div class="em">${s.i}</div>
+        <div class="grow"><div class="t">${s.n}</div><div class="s">${s.r}</div></div>
+        ${fresh?`<span class="pill new">${fresh} вопр.</span>`:'<span class="pill">всё спрошено</span>'}</button>`;
+    }).join("");
+}
+
+function renderSuspect(){
+  const s = SUSPECTS.find(x=>x.id===S.sus);
+  const log = S.log[s.id] || [];
+  const avail = s.qs.filter(q=>!q.req||hasClue(q.req));
+  const chat = log.map(id=>{
+    const q = s.qs.find(x=>x.id===id);
+    return `<div class="b me">${q.q}</div><div class="b them ${q.lie&&hasLieProof(s.id,q.id)?"lie":""}">${q.a}</div>`;
+  }).join("");
+  $("#view").innerHTML = `<div class="scene" style="font-size:64px">${s.i}<div style="font-size:14px;margin-top:6px" class="muted">${s.r}</div></div>
+    <div class="chat">${chat || `<p class="muted" style="text-align:center">Задайте первый вопрос.</p>`}</div>
+    <h3>Спросить</h3>` +
+    avail.map(q=>{
+      const asked = S.asked[s.id+"."+q.id];
+      const tag = asked ? "" : q.req ? `<span class="tag pill new">${CLUES[q.req].i} улика</span>` : `<span class="tag pill">${CASE.costAsk} мин</span>`;
+      return `<button class="q ${asked?"asked":""}" onclick="ask('${s.id}','${q.id}')">${tag}${q.q}</button>`;
+    }).join("");
+  if (log.length) setTimeout(()=>{ const c=$(".chat"); c.lastElementChild && c.lastElementChild.scrollIntoView({block:"center"}); }, 0);
+}
+function hasLieProof(sid, qid){
+  return sid==="toto" && ((qid==="where" && hasClue("program")) || (qid==="key" && hasClue("lock")));
+}
+function ask(sid, qid){
+  const k = sid+"."+qid, s = SUSPECTS.find(x=>x.id===sid), q = s.qs.find(x=>x.id===qid);
+  S.log[sid] = (S.log[sid]||[]).filter(x=>x!==qid).concat(qid);
+  if (!S.asked[k]){ S.asked[k]=true; addClue(q.gives); spend(CASE.costAsk); }
+  save(); render();
+}
+
+function renderClues(){
+  const all = Object.keys(CLUES).length;
+  const v = $("#view");
+  if (!S.clues.length){ v.innerHTML = `<p class="muted">Пока пусто. Осмотрите места преступления.</p>`; return; }
+  const cats = {method:"Способ", opportunity:"Возможность и алиби", motive:"Мотив"};
+  v.innerHTML = `<p class="muted">Найдено ${S.clues.length} из ${all}</p>` +
+    Object.entries(cats).map(([c,name])=>{
+      const list = S.clues.filter(id=>CLUES[id].cat===c);
+      if (!list.length) return "";
+      return `<h3>${name}</h3>` + list.map(id=>`<button class="card" onclick="go({clue:'${id}'})">
+        <div class="em">${CLUES[id].i}</div><div class="grow"><div class="t">${CLUES[id].n}</div></div>
+        ${S.seenClues.includes(id)?"":'<span class="pill new">новое</span>'}</button>`).join("");
+    }).join("");
+}
+function renderClue(){
+  const c = CLUES[S.clue];
+  if (!S.seenClues.includes(S.clue)){ S.seenClues.push(S.clue); save(); }
+  const about = SUSPECTS.filter(s=>s.qs.some(q=>q.req===S.clue));
+  $("#view").innerHTML = `<div class="scene">${c.i}</div><h2>${c.n}</h2><p>${c.t}</p>` +
+    (about.length ? `<h3>Можно предъявить</h3>` + about.map(s=>`<button class="card" onclick="go({clue:null, tab:'people', sus:'${s.id}'})">
+      <div class="em">${s.i}</div><div class="grow"><div class="t">${s.n}</div></div></button>`).join("") : "");
+}
+
+function renderAccuse(){
+  const a = S.accuse, v = $("#view");
+  v.innerHTML = `<p>Назовите убийцу и выберите до трёх улик, которые докажут <b>способ</b>, <b>возможность</b> и <b>мотив</b>.</p>
+    <h3>1. Кто убийца?</h3>` +
+    SUSPECTS.map(s=>`<button class="card ${a.who===s.id?"sel":""}" onclick="pickWho('${s.id}')"><div class="em">${s.i}</div>
+      <div class="grow"><div class="t">${s.n}</div><div class="s">${s.r}</div></div></button>`).join("") +
+    `<h3>2. Доказательства (${a.ev.length}/3)</h3>` +
+    (S.clues.length ? S.clues.map(id=>`<button class="card ${a.ev.includes(id)?"sel":""}" onclick="pickEv('${id}')">
+      <div class="em">${CLUES[id].i}</div><div class="grow"><div class="t">${CLUES[id].n}</div></div></button>`).join("")
+      : `<p class="muted">Улик нет. Обвинение без улик — смелый ход.</p>`) +
+    `<button class="btn" ${a.who?"":"disabled"} onclick="accuse()">Предъявить обвинение</button>
+     ${S.time < CASE.endMin ? `<p class="muted" style="font-size:13px;margin-top:10px;text-align:center">Обвинение можно предъявить только один раз.</p>`:""}`;
+}
+function pickWho(id){ S.accuse.who = id; save(); render(); }
+function pickEv(id){
+  const ev = S.accuse.ev;
+  if (ev.includes(id)) ev.splice(ev.indexOf(id),1);
+  else if (ev.length < 3) ev.push(id);
+  else toast("Не больше трёх улик");
+  save(); render();
+}
+function accuse(){
+  if (!confirm("Точно? Обвинение предъявляется один раз.")) return;
+  const a = S.accuse;
+  const PROOF = { // что считается доказательством против Тото
+    method:["blunt","key","grease","ledger","shavings"],
+    opportunity:["program","witness"],
+    motive:["poster","diary","letter"],
+  };
+  let ending;
+  if (a.who !== CULPRIT){
+    ending = {i:"💀", t:"Не тот человек", d:`Вы обвинили: ${SUSPECTS.find(s=>s.id===a.who).n}. Через неделю дело развалилось в суде. А клоун Тото тем временем уехал на гастроли… с ящиком.`, stars:0};
+  } else {
+    const got = Object.entries(PROOF).filter(([k,ids])=>a.ev.some(e=>ids.includes(e))).map(([k])=>k);
+    if (got.length===3) ending = {i:"🏆", t:"Дело раскрыто!", d:"Тото подменил саблю №5 во время своего перерыва (20:10–20:25), открыв реквизиторскую самодельным ключом. Белый грим на рукояти, спрятанная бутафорская сабля и старая афиша не оставили ему шансов. «Это был мой ящик», — сказал он полиции.", stars:3};
+    else ending = {i:"⚖️", t:"Верно, но недоказано", d:`Вы правы — это Тото. Но адвокат разнёс обвинение: не хватило доказательств (${["method","opportunity","motive"].filter(k=>!got.includes(k)).map(k=>({method:"способ",opportunity:"возможность",motive:"мотив"})[k]).join(", ")}).`, stars:got.length===2?2:1};
+  }
+  ending.clues = S.clues.length; ending.time = S.time;
+  go({screen:"ending", ending});
+}
+function renderEnding(){
+  const e = S.ending;
+  $("#nav").style.display = "none";
+  $("#hdr").innerHTML = `<div class="title">Финал</div>`;
+  $("#view").innerHTML = `<div class="ending"><div class="scene"><div class="logo">${e.i}</div></div>
+    <h2>${e.t}</h2><div style="font-size:28px;margin-bottom:10px">${"★".repeat(e.stars)}${"☆".repeat(3-e.stars)}</div>
+    <p>${e.d}</p><p class="muted">Улик найдено: ${e.clues} из ${Object.keys(CLUES).length} · Время: ${fmt(e.time)}</p>
+    <button class="btn" onclick="S=fresh(); go({screen:'intro'})">Играть заново</button></div>`;
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#15100e"/>
+  <g>
+    <polygon points="256,-40 -64,420 26,420" fill="#2a1314"/>
+    <polygon points="256,-40 26,420 116,420" fill="#4a1c1d"/>
+    <polygon points="256,-40 116,420 206,420" fill="#2a1314"/>
+    <polygon points="256,-40 206,420 306,420" fill="#4a1c1d"/>
+    <polygon points="256,-40 306,420 396,420" fill="#2a1314"/>
+    <polygon points="256,-40 396,420 486,420" fill="#4a1c1d"/>
+    <polygon points="256,-40 486,420 576,420" fill="#2a1314"/>
+  </g>
+  <polygon points="236,-10 276,-10 400,420 112,420" fill="#f6e7c4" opacity=".1"/>
+  <rect y="400" width="512" height="112" fill="#15100e"/>
+  <ellipse cx="256" cy="402" rx="230" ry="22" fill="#8e2620"/>
+  <path d="M120 392 L392 120 c6-6 14 2 8 8 L128 400z" fill="#d3d4cc"/>
+  <path d="M126 394 L394 126" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M100 356 l56 56" stroke="#c99a4a" stroke-width="16" stroke-linecap="round"/>
+  <path d="M118 402 L86 434" stroke="#3b2414" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="80" cy="440" r="14" fill="#c99a4a"/>
+</svg>

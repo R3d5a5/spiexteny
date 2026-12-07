@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#111819"/>
+  <g fill="none" stroke="#9f452f" stroke-width="11" stroke-linecap="round" transform="translate(256 270) rotate(-14)">
+    <ellipse rx="22" ry="30" stroke-dasharray="120 20"/>
+    <ellipse rx="44" ry="58" stroke-dasharray="200 26" stroke-dashoffset="40"/>
+    <ellipse rx="66" ry="86" stroke-dasharray="260 30" stroke-dashoffset="90"/>
+    <ellipse rx="88" ry="114" stroke-dasharray="320 34" stroke-dashoffset="10"/>
+    <ellipse rx="110" ry="142" stroke-dasharray="380 30" stroke-dashoffset="150"/>
+    <ellipse rx="132" ry="170" stroke-dasharray="300 40" stroke-dashoffset="60"/>
+    <ellipse rx="154" ry="198" stroke-dasharray="200 60 300 50" stroke-dashoffset="200" opacity=".6"/>
+  </g>
+  <g transform="translate(256 286) rotate(-8)">
+    <rect x="-150" y="-40" width="300" height="80" fill="#111819" stroke="#c9cdc7" stroke-width="7"/>
+    <text x="0" y="22" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-weight="500" font-size="58" letter-spacing="10" fill="#c9cdc7">ДЕЛО</text>
+  </g>
+</svg>
