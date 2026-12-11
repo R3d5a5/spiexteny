@@ -1,5 +1,5 @@
 // Офлайн-кэш. При изменении файлов увеличьте версию.
-const VERSION = "obp-feed-v0.1.0";
+const VERSION = "obp-feed-v0.3.0";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/fonts.css", "css/app.css",
   "js/cases.js", "js/portrait.js", "js/app.js",
@@ -15,5 +15,11 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => {
+    if (res.ok && new URL(e.request.url).pathname.includes("/img/")) {
+      const copy = res.clone();
+      caches.open(VERSION).then((c) => c.put(e.request, copy));
+    }
+    return res;
+  })));
 });

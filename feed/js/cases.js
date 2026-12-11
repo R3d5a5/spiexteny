@@ -4,7 +4,7 @@ window.CASES = [
   {
     id: "sorokina", type: "classic", no: "0417", female: true,
     name: "Валентина Сорокина", age: "58 лет", role: "библиотекарь",
-    face: { female: 1, skin: "#d8a68c", hair: "#8e8780", hairStyle: "bun", iris: "#56676a", glasses: "#a88a52", glassesRound: true,
+    face: { img: "img/sorokina.webp", female: 1, skin: "#d8a68c", hair: "#8e8780", hairStyle: "bun", iris: "#56676a", glasses: "#a88a52", glassesRound: true,
       cloth: "#4f5f55", clothes: "cardigan", blouse: "#d6cfc1", brooch: true, smile: 0.7, age: 58, jaw: 34, chin: 254, brow: 0.8, browColor: "#6e6660", bg: "#34484a" },
     facts: [
       ["Занятие", "31 год в фонде редких книг областной библиотеки"],
@@ -35,7 +35,7 @@ window.CASES = [
   {
     id: "galiev", type: "classic", no: "0388",
     name: "Артур Галиев", age: "34 года", role: "охранник клуба",
-    face: { skin: "#c48e70", hair: "#1c1613", hairStyle: "buzz", stubble: true, stubbleOp: 0.4, iris: "#3b2a1f", cloth: "#1c1e1f", clothes: "tee",
+    face: { img: "img/galiev.webp", skin: "#c48e70", hair: "#1c1613", hairStyle: "buzz", stubble: true, stubbleOp: 0.4, iris: "#3b2a1f", cloth: "#1c1e1f", clothes: "tee",
       brow: 1.4, browTilt: 4, scar: true, tattoo: true, jaw: 47, chin: 266, age: 34, bg: "#2b3b3c", smile: -0.4 },
     facts: [
       ["Занятие", "охранник ночного клуба, в прошлом боксёр"],
@@ -75,11 +75,11 @@ window.CASES = [
     ],
     suspects: [
       { id: "eldar", name: "Эльдар Носов", role: "фармацевт, 29", note: "Ключи и код есть. Взял кредит на свадьбу",
-        face: { skin: "#d6a486", hair: "#2e2119", hairStyle: "short", iris: "#3c2b20", cloth: "#d2d6d2", clothes: "coat", shirt: "#2f4a4c", age: 29, jaw: 40, smile: 0.2, bg: "#2f4244" } },
+        face: { img: "img/eldar.webp", skin: "#d6a486", hair: "#2e2119", hairStyle: "short", iris: "#3c2b20", cloth: "#d2d6d2", clothes: "coat", shirt: "#2f4a4c", age: 29, jaw: 40, smile: 0.2, bg: "#2f4244" } },
       { id: "petr", name: "Пётр Мельник", role: "уборщик, 52", note: "Ключей нет. Судим за кражу в 2009-м",
-        face: { skin: "#c4916f", hair: "#7d756c", hairStyle: "receding", stubble: true, stubbleColor: "#6b655e", iris: "#4d5a55", cloth: "#3d4c56", clothes: "overall", age: 52, jaw: 44, brow: 1.2, browTilt: 2, bg: "#2c3d3f" } },
+        face: { img: "img/petr.webp", skin: "#c4916f", hair: "#7d756c", hairStyle: "receding", stubble: true, stubbleColor: "#6b655e", iris: "#4d5a55", cloth: "#3d4c56", clothes: "overall", age: 52, jaw: 44, brow: 1.2, browTilt: 2, bg: "#2c3d3f" } },
       { id: "irina", name: "Ирина Валиева", role: "заведующая, 44", female: true, note: "Ключи и код есть. В ту ночь — на даче",
-        face: { female: 1, skin: "#e0b49b", hair: "#5e3322", hairStyle: "bob", iris: "#4a3424", cloth: "#2c3a42", clothes: "jacket", blouse: "#cfc9be", necklace: true, lip: "#9a4b47", earrings: true, age: 44, jaw: 34, chin: 255, smile: 0.15, bg: "#30454a" } },
+        face: { img: "img/irina.webp", female: 1, skin: "#e0b49b", hair: "#5e3322", hairStyle: "bob", iris: "#4a3424", cloth: "#2c3a42", clothes: "jacket", blouse: "#cfc9be", necklace: true, lip: "#9a4b47", earrings: true, age: 44, jaw: 34, chin: 255, smile: 0.15, bg: "#30454a" } },
     ],
     culprit: "irina",
     headline: "Сейф опустел задолго до «кражи»",
@@ -92,7 +92,7 @@ window.CASES = [
   {
     id: "laptev", type: "classic", no: "0451",
     name: "Григорий Лаптев", age: "71 год", role: "терапевт на пенсии",
-    face: { skin: "#dcae95", hair: "#cfcac2", hairStyle: "receding", mustache: true, mustacheColor: "#bdb6ac", glasses: "#2a2522", iris: "#5b6a6e",
+    face: { img: "img/laptev.webp", skin: "#dcae95", hair: "#cfcac2", hairStyle: "receding", mustache: true, mustacheColor: "#bdb6ac", glasses: "#2a2522", iris: "#5b6a6e",
       cloth: "#4b5051", clothes: "suit", shirt: "#d0d3cd", tie: "#6c3029", smile: 0.9, age: 71, jaw: 41, chin: 262, brow: 1.1, browColor: "#b7b0a6", bg: "#33464a" },
     facts: [
       ["Занятие", "сорок лет — участковый терапевт в посёлке"],
