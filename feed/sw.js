@@ -1,5 +1,5 @@
 // Офлайн-кэш. При изменении файлов увеличьте версию.
-const VERSION = "obp-feed-v0.3.0";
+const VERSION = "obp-feed-v0.3.1";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/fonts.css", "css/app.css",
   "js/cases.js", "js/portrait.js", "js/app.js",
